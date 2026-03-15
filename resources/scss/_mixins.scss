@@ -1,0 +1,87 @@
+// ============================================
+// RareFinds – SCSS Mixins
+// ============================================
+
+@use 'variables' as *;
+
+// ─── Responsive Breakpoints ──────────────────
+@mixin sm  { @media (min-width: $bp-sm)  { @content; } }
+@mixin md  { @media (min-width: $bp-md)  { @content; } }
+@mixin lg  { @media (min-width: $bp-lg)  { @content; } }
+@mixin xl  { @media (min-width: $bp-xl)  { @content; } }
+@mixin xxl { @media (min-width: $bp-2xl) { @content; } }
+
+// ─── Flexbox Shortcuts ───────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Glassmorphism ───────────────────────────
+@mixin glass($bg: rgba(26, 26, 46, 0.7), $blur: 16px) {
+  background: $bg;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+// ─── Card Pattern ────────────────────────────
+@mixin card($padding: $spacing-lg) {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  padding: $padding;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all $transition-base;
+}
+
+// ─── Truncate Text ───────────────────────────
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// ─── Gradient Text ───────────────────────────
+@mixin gradient-text($from: $primary-accent, $to: $gold-highlight) {
+  background: linear-gradient(135deg, $from, $to);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ─── Scrollbar Styling ───────────────────────
+@mixin custom-scrollbar($width: 6px) {
+  &::-webkit-scrollbar {
+    width: $width;
+  }
+  &::-webkit-scrollbar-track {
+    background: $bg-dark;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $text-muted;
+    border-radius: $radius-full;
+
+    &:hover {
+      background: $text-secondary;
+    }
+  }
+}

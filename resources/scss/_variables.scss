@@ -1,0 +1,99 @@
+// ============================================
+// RareFinds – Design Token Variables
+// ============================================
+// Edit these values to customize the entire theme.
+// All component styles reference these tokens.
+
+// ─── Background Colors ───────────────────────
+$bg-dark:          #0D0D0D;
+$bg-card:          #1A1A2E;
+$bg-card-hover:    #16213E;
+$bg-surface:       #0F0F1A;
+$bg-input:         #1E1E34;
+$bg-overlay:       rgba(0, 0, 0, 0.65);
+
+// ─── Brand / Accent Colors ───────────────────
+$primary-accent:   #E94560;
+$primary-hover:    #D63B54;
+$gold-highlight:   #D4A853;
+$gold-hover:       #C49A47;
+$success:          #2ECC71;
+$warning:          #F39C12;
+$danger:           #E74C3C;
+$info:             #3498DB;
+
+// ─── Text Colors ─────────────────────────────
+$text-primary:     #F5F5F5;
+$text-secondary:   #C4C4D4;
+$text-muted:       #8B8B9E;
+$text-dark:        #1A1A2E;
+$text-link:        $primary-accent;
+
+// ─── Typography ──────────────────────────────
+$font-heading:     'Outfit', sans-serif;
+$font-body:        'Inter', sans-serif;
+
+$font-size-xs:     0.75rem;   // 12px
+$font-size-sm:     0.875rem;  // 14px
+$font-size-base:   1rem;      // 16px
+$font-size-lg:     1.125rem;  // 18px
+$font-size-xl:     1.25rem;   // 20px
+$font-size-2xl:    1.5rem;    // 24px
+$font-size-3xl:    1.875rem;  // 30px
+$font-size-4xl:    2.25rem;   // 36px
+$font-size-5xl:    3rem;      // 48px
+
+$font-weight-light:    300;
+$font-weight-normal:   400;
+$font-weight-medium:   500;
+$font-weight-semibold: 600;
+$font-weight-bold:     700;
+
+// ─── Spacing Scale ───────────────────────────
+$spacing-xs:  0.25rem;   // 4px
+$spacing-sm:  0.5rem;    // 8px
+$spacing-md:  1rem;      // 16px
+$spacing-lg:  1.5rem;    // 24px
+$spacing-xl:  2rem;      // 32px
+$spacing-2xl: 3rem;      // 48px
+$spacing-3xl: 4rem;      // 64px
+
+// ─── Border Radius ───────────────────────────
+$radius-sm:    4px;
+$radius-md:    8px;
+$radius-lg:    12px;
+$radius-xl:    16px;
+$radius-full:  9999px;
+
+// ─── Shadows ─────────────────────────────────
+$shadow-sm:    0 1px 2px rgba(0, 0, 0, 0.3);
+$shadow-md:    0 4px 6px rgba(0, 0, 0, 0.4);
+$shadow-lg:    0 10px 25px rgba(0, 0, 0, 0.5);
+$shadow-xl:    0 20px 50px rgba(0, 0, 0, 0.6);
+$shadow-glow:  0 0 20px rgba($primary-accent, 0.3);
+$shadow-gold:  0 0 20px rgba($gold-highlight, 0.2);
+
+// ─── Transitions ─────────────────────────────
+$transition-fast:   0.15s ease;
+$transition-base:   0.3s ease;
+$transition-slow:   0.5s ease;
+$transition-spring: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+// ─── Z-Index Scale ───────────────────────────
+$z-dropdown:   100;
+$z-sticky:     200;
+$z-modal:      300;
+$z-overlay:    400;
+$z-toast:      500;
+
+// ─── Breakpoints ─────────────────────────────
+$bp-sm:   640px;
+$bp-md:   768px;
+$bp-lg:   1024px;
+$bp-xl:   1280px;
+$bp-2xl:  1536px;
+
+// ─── Sidebar / Layout ────────────────────────
+$sidebar-width:          260px;
+$sidebar-collapsed:      72px;
+$navbar-height:          64px;

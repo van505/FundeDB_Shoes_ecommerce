@@ -1,0 +1,81 @@
+// ============================================
+// RareFinds – Main Stylesheet
+// ============================================
+// This file imports all SCSS partials and
+// Tailwind utilities. SCSS handles branding;
+// Tailwind handles utility spacing/layout.
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ─── Tailwind Layers ─────────────────────────
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// ─── Google Fonts ────────────────────────────
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+// ─── Base Resets ─────────────────────────────
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  color: $text-primary;
+  background: $bg-dark;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  font-weight: $font-weight-bold;
+  line-height: 1.2;
+}
+
+a {
+  color: $text-link;
+  text-decoration: none;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $primary-hover;
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+// ─── Utility Classes ─────────────────────────
+.rf-container {
+  width: 100%;
+  max-width: $bp-xl;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+
+  @include lg {
+    padding: 0 $spacing-xl;
+  }
+}
+
+.rf-gradient-text {
+  @include gradient-text;
+}
+
+// Placeholder — component classes will be added
+// in Phase 4 when we build the frontend pages.
