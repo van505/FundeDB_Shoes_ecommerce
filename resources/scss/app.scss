@@ -1,12 +1,11 @@
 // ============================================
 // RareFinds – Main Stylesheet
+// All SCSS partials → compiled via Vite
 // ============================================
-// This file imports all SCSS partials and
-// Tailwind utilities. SCSS handles branding;
-// Tailwind handles utility spacing/layout.
 
 @use 'variables' as *;
 @use 'mixins' as *;
+@use 'sass:color';
 
 // ─── Tailwind Layers ─────────────────────────
 @tailwind base;
@@ -17,65 +16,591 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 // ─── Base Resets ─────────────────────────────
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  font-family: $font-body;
-  font-size: $font-size-base;
-  color: $text-primary;
-  background: $bg-dark;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    font-family: $font-body;
+    font-size: $font-size-base;
+    color: $text-primary;
+    background: $bg-dark;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: $font-heading;
-  font-weight: $font-weight-bold;
-  line-height: 1.2;
+    font-family: $font-heading;
+    font-weight: $font-weight-bold;
+    line-height: 1.2;
 }
 
-a {
-  color: $text-link;
-  text-decoration: none;
-  transition: color $transition-fast;
+a { color: $text-link; text-decoration: none; transition: color $transition-fast; &:hover { color: $primary-hover; } }
+img { max-width: 100%; height: auto; display: block; }
 
-  &:hover {
-    color: $primary-hover;
-  }
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-// ─── Utility Classes ─────────────────────────
+// ─── Utilities ───────────────────────────────
 .rf-container {
-  width: 100%;
-  max-width: $bp-xl;
-  margin: 0 auto;
-  padding: 0 $spacing-md;
+    width: 100%;
+    max-width: $bp-xl;
+    margin: 0 auto;
+    padding: 0 $spacing-md;
+    @include lg { padding: 0 $spacing-xl; }
+}
 
-  @include lg {
+.rf-gradient-text { @include gradient-text; }
+.rf-text-muted    { color: $text-muted; font-size: $font-size-sm; }
+.rf-text-warning  { color: $warning; }
+.rf-text-success  { color: $success; }
+.rf-text-danger   { color: $danger; }
+.rf-page-title    { font-size: $font-size-3xl; font-weight: $font-weight-bold; margin-bottom: $spacing-xl; }
+.mt-4 { margin-top: $spacing-md; }
+.mt-3 { margin-top: $spacing-sm; }
+.w-full { width: 100%; }
+
+// ─── Buttons ─────────────────────────────────
+.rf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-lg;
+    border-radius: $radius-md;
+    font-family: $font-heading;
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-base;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all $transition-spring;
+    text-decoration: none;
+
+    &--lg { padding: $spacing-md $spacing-2xl; font-size: $font-size-lg; border-radius: $radius-lg; }
+
+    &-primary, &.rf-btn-primary {
+        background: $primary-accent;
+        color: #fff;
+        border-color: $primary-accent;
+        &:hover { background: $primary-hover; border-color: $primary-hover; transform: translateY(-1px); box-shadow: $shadow-glow; color: #fff; }
+    }
+
+    &-outline, &.rf-btn-outline {
+        background: transparent;
+        color: $text-primary;
+        border-color: rgba(255,255,255,0.25);
+        &:hover { border-color: $primary-accent; color: $primary-accent; background: rgba($primary-accent, 0.08); }
+    }
+
+    &-gold, &.rf-btn-gold {
+        background: $gold-highlight;
+        color: $bg-dark;
+        border-color: $gold-highlight;
+        font-weight: $font-weight-bold;
+        &:hover { background: $gold-hover; border-color: $gold-hover; transform: translateY(-1px); box-shadow: $shadow-gold; color: $bg-dark; }
+    }
+}
+
+.rf-btn-sm {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px $spacing-md;
+    border-radius: $radius-md;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all $transition-fast;
+
+    &.rf-btn-primary { background: $primary-accent; color: #fff; border-color: $primary-accent; &:hover { background: $primary-hover; color: #fff; } }
+    &.rf-btn-outline { background: transparent; color: $text-secondary; border-color: rgba(255,255,255,0.2); &:hover { border-color: $primary-accent; color: $primary-accent; } }
+    &.rf-btn-secondary { background: $bg-card; color: $text-primary; border-color: rgba(255,255,255,0.1); }
+}
+
+// ─── Form Inputs ─────────────────────────────
+.rf-input {
+    width: 100%;
+    background: $bg-input;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: $radius-md;
+    color: $text-primary;
+    font-family: $font-body;
+    font-size: $font-size-base;
+    padding: $spacing-sm $spacing-md;
+    transition: border-color $transition-fast;
+    outline: none;
+
+    &::placeholder { color: $text-muted; }
+    &:focus { border-color: $primary-accent; box-shadow: 0 0 0 3px rgba($primary-accent, 0.15); }
+    &--sm { padding: 4px $spacing-sm; font-size: $font-size-sm; }
+    &--xs { padding: 3px $spacing-xs; font-size: $font-size-sm; width: 70px; }
+}
+
+// ─── Badges ──────────────────────────────────
+.rf-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px $spacing-sm;
+    border-radius: $radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: 0.03em;
+
+    &--default  { background: rgba(255,255,255,0.08); color: $text-secondary; }
+    &--admin    { background: rgba($primary-accent,0.2); color: $primary-accent; }
+    &--staff    { background: rgba($gold-highlight,0.2); color: $gold-highlight; }
+    &--customer { background: rgba($info,0.2); color: $info; }
+    &--success  { background: rgba($success,0.18); color: $success; }
+    &--warning  { background: rgba($warning,0.18); color: $warning; }
+    &--danger   { background: rgba($danger,0.18); color: $danger; }
+    &--info     { background: rgba($info,0.18); color: $info; }
+}
+
+// ─── Cards ───────────────────────────────────
+.rf-card {
+    @include card;
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: $spacing-lg;
+    }
+    &__title { font-family: $font-heading; font-size: $font-size-xl; font-weight: $font-weight-semibold; }
+    &__link   { font-size: $font-size-sm; color: $primary-accent; &:hover { color: $primary-hover; } }
+}
+
+// ─── Tables ──────────────────────────────────
+.rf-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-sm;
+
+    th, td { padding: $spacing-sm $spacing-md; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    th { color: $text-muted; font-weight: $font-weight-semibold; text-transform: uppercase; font-size: $font-size-xs; letter-spacing: 0.05em; }
+    tbody tr { transition: background $transition-fast; &:hover { background: rgba(255,255,255,0.03); } }
+
+    &__id     { color: $text-muted; font-size: $font-size-xs; }
+    &__code   { font-family: monospace; font-size: $font-size-xs; color: $gold-highlight; }
+    &__actions { display: flex; gap: $spacing-sm; }
+    &__action { font-size: $font-size-sm; color: $primary-accent; cursor: pointer; background: none; border: none; &:hover { color: $primary-hover; } &--danger { color: $danger; &:hover { color: color.adjust($danger, $lightness: -10%); } } }
+    &__thumb  { width: 48px; height: 48px; object-fit: cover; border-radius: $radius-sm; }
+    &__product-cell { display: flex; align-items: center; gap: $spacing-sm; }
+    &__color-cell { display: flex; align-items: center; gap: $spacing-xs; }
+}
+
+.rf-orders-table-wrap, .rf-orders-table-wrap { overflow-x: auto; }
+
+// ─── Pagination ──────────────────────────────
+.rf-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-xs;
+    margin-top: $spacing-lg;
+    &--mt { padding-top: $spacing-lg; border-top: 1px solid rgba(255,255,255,0.06); }
+    &__btn {
+        padding: $spacing-xs $spacing-sm;
+        background: $bg-card;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: $radius-sm;
+        font-size: $font-size-sm;
+        color: $text-secondary;
+        transition: all $transition-fast;
+        cursor: pointer;
+        &--active { background: $primary-accent; border-color: $primary-accent; color: #fff; }
+        &--disabled { opacity: 0.4; pointer-events: none; }
+        &:not(&--disabled):not(&--active):hover { border-color: $primary-accent; color: $primary-accent; }
+    }
+}
+
+// ─── Stars ───────────────────────────────────
+.rf-stars { display: inline-flex; gap: 2px; }
+.rf-star { font-size: 1rem; &--filled { color: $gold-highlight; } &--empty { color: rgba(255,255,255,0.15); } }
+
+// ─── Color Swatch/Dot ────────────────────────
+.rf-color-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); display: inline-block; flex-shrink: 0; }
+
+// ─── Stat Cards (Customer) ───────────────────
+.rf-stat-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: $spacing-md; margin-bottom: $spacing-xl; }
+.rf-stat-card {
+    @include card($spacing-lg);
+    text-align: center;
+    &__value { font-size: $font-size-3xl; font-weight: $font-weight-bold; font-family: $font-heading; margin-bottom: 4px; }
+    &__label { font-size: $font-size-sm; color: $text-muted; }
+}
+
+// ─── Empty State ─────────────────────────────
+.rf-empty-state {
+    text-align: center;
+    padding: $spacing-3xl $spacing-xl;
+    &__icon { font-size: 3rem; margin-bottom: $spacing-md; }
+    h3 { font-size: $font-size-xl; margin-bottom: $spacing-sm; }
+}
+
+// ──────────────────────────────────────────────
+// LAYOUT: Shop (Public)
+// ──────────────────────────────────────────────
+.rf-shop-layout { display: flex; flex-direction: column; min-height: 100vh; }
+.rf-shop-main   { flex: 1; }
+
+// Navbar
+.rf-navbar {
+    position: sticky;
+    top: 0;
+    z-index: $z-sticky;
+    background: rgba($bg-dark, 0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    height: $navbar-height;
+
+    &__inner { display: flex; align-items: center; gap: $spacing-xl; height: 100%; }
+    &__brand { display: flex; align-items: center; gap: $spacing-sm; text-decoration: none; }
+    &__logo-icon { color: $primary-accent; font-size: 1.25rem; }
+    &__logo-text { font-family: $font-heading; font-weight: $font-weight-bold; font-size: $font-size-xl; color: $text-primary; }
+    &__links { display: flex; gap: $spacing-lg; margin-left: $spacing-xl; @include lg { display: flex; } display: none; }
+    &__link { color: $text-secondary; font-size: $font-size-sm; transition: color $transition-fast; &:hover { color: $text-primary; } }
+    &__actions { display: flex; align-items: center; gap: $spacing-md; margin-left: auto; }
+    &__icon-btn { color: $text-secondary; font-size: 1.25rem; transition: color $transition-fast; &:hover { color: $primary-accent; } }
+    &__mobile-toggle { display: flex; flex-direction: column; gap: 4px; background: none; border: none; cursor: pointer; padding: 4px; @include lg { display: none; } span { width: 22px; height: 2px; background: $text-secondary; border-radius: 2px; transition: all $transition-fast; } }
+    &__mobile-menu { @include glass; position: absolute; top: $navbar-height; left: 0; right: 0; display: flex; flex-direction: column; gap: $spacing-sm; padding: $spacing-lg; a { color: $text-secondary; font-size: $font-size-base; padding: $spacing-sm 0; border-bottom: 1px solid rgba(255,255,255,0.06); &:hover { color: $primary-accent; } } }
+}
+
+// Footer
+.rf-footer {
+    background: $bg-surface;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: $spacing-2xl 0;
+    margin-top: $spacing-3xl;
+    &__inner { display: flex; flex-wrap: wrap; gap: $spacing-xl; align-items: flex-start; }
+    &__brand { flex: 1; min-width: 200px; .rf-navbar__logo-icon, .rf-navbar__logo-text { display: inline; } }
+    &__tagline { color: $text-muted; font-size: $font-size-sm; margin-top: $spacing-sm; }
+    &__links { display: flex; gap: $spacing-lg; flex-wrap: wrap; a { color: $text-muted; font-size: $font-size-sm; &:hover { color: $text-primary; } } }
+    &__copy { margin-left: auto; color: $text-muted; font-size: $font-size-xs; @include flex-center; }
+}
+
+// ─── Hero Section ────────────────────────────
+.rf-hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 80% at 50% -20%, rgba($primary-accent, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 60% at 80% 50%, rgba($gold-highlight, 0.06) 0%, transparent 60%),
+                $bg-dark;
+
+    &__bg-grid {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                          linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        pointer-events: none;
+    }
+
+    &__content { position: relative; z-index: 1; max-width: 680px; padding: $spacing-3xl 0; }
+    &__eyebrow { display: inline-block; padding: 4px $spacing-md; background: rgba($gold-highlight, 0.12); color: $gold-highlight; border: 1px solid rgba($gold-highlight,0.25); border-radius: $radius-full; font-size: $font-size-xs; font-weight: $font-weight-semibold; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: $spacing-lg; }
+    &__title { font-size: clamp(2.5rem, 6vw, $font-size-5xl); font-weight: 800; line-height: 1.05; margin-bottom: $spacing-lg; }
+    &__sub    { font-size: $font-size-lg; color: $text-secondary; line-height: 1.7; margin-bottom: $spacing-xl; max-width: 520px; }
+    &__actions { display: flex; flex-wrap: wrap; gap: $spacing-md; }
+    &__scroll-hint { position: absolute; bottom: $spacing-xl; left: 50%; transform: translateX(-50%); color: $text-muted; font-size: 1.5rem; animation: bounce 2s infinite; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+// ─── Brands Strip ────────────────────────────
+.rf-brands-strip {
+    background: $bg-surface;
+    padding: $spacing-lg 0;
+    border-top:    1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+
+    &__label { color: $text-muted; font-size: $font-size-xs; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: $spacing-sm; }
+    &__logos { display: flex; flex-wrap: wrap; gap: $spacing-sm; }
+    &__pill {
+        padding: $spacing-xs $spacing-lg;
+        background: $bg-card;
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: $radius-full;
+        color: $text-secondary;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        transition: all $transition-fast;
+        &:hover { border-color: $primary-accent; color: $primary-accent; background: rgba($primary-accent,0.06); }
+    }
+}
+
+// ─── Section Headings ────────────────────────
+.rf-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: $spacing-xl; }
+.rf-section-title  { font-size: $font-size-2xl; font-weight: $font-weight-bold; }
+.rf-section-link   { font-size: $font-size-sm; color: $primary-accent; &:hover { color: $primary-hover; } }
+
+// ─── Categories Grid ─────────────────────────
+.rf-categories-section { padding: $spacing-3xl 0; }
+.rf-categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: $spacing-md; }
+.rf-category-card {
+    @include card($spacing-xl);
+    @include flex-col;
+    gap: $spacing-xs;
+    transition: all $transition-base;
+    cursor: pointer;
+    &:hover { background: $bg-card-hover; transform: translateY(-2px); box-shadow: $shadow-lg; border-color: rgba($primary-accent, 0.2); }
+    &__name { font-family: $font-heading; font-size: $font-size-lg; font-weight: $font-weight-semibold; color: $text-primary; }
+    &__sub  { font-size: $font-size-xs; color: $text-muted; }
+}
+
+// ─── Featured / Product Grid ─────────────────
+.rf-featured-section { padding: $spacing-3xl 0; }
+.rf-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: $spacing-lg;
+}
+
+// ─── Product Card ─────────────────────────────
+.rf-product-card {
+    background: $bg-card;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: $radius-xl;
+    overflow: hidden;
+    transition: all $transition-base;
+
+    &:hover { transform: translateY(-4px); box-shadow: $shadow-xl; border-color: rgba($primary-accent,0.2); }
+
+    &__image-wrap { position: relative; aspect-ratio: 1; overflow: hidden; display: block; }
+    &__image { width: 100%; height: 100%; object-fit: cover; transition: transform $transition-slow; .rf-product-card:hover & { transform: scale(1.05); } }
+    &__overlay { position: absolute; inset: 0; background: rgba($bg-dark, 0.55); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity $transition-base; .rf-product-card:hover & { opacity: 1; } }
+    &__view-btn { color: #fff; font-size: $font-size-sm; font-weight: $font-weight-semibold; border: 2px solid #fff; padding: $spacing-xs $spacing-md; border-radius: $radius-full; }
+
+    &__body { padding: $spacing-md; }
+    &__brand { font-size: $font-size-xs; color: $text-muted; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    &__name  { font-size: $font-size-base; font-weight: $font-weight-semibold; margin-bottom: $spacing-md; a { color: $text-primary; &:hover { color: $primary-accent; } } @include truncate(1); }
+    &__footer { display: flex; align-items: center; justify-content: space-between; }
+    &__price { font-size: $font-size-lg; font-weight: $font-weight-bold; color: $gold-highlight; font-family: $font-heading; }
+}
+
+// ─── CTA Banner ──────────────────────────────
+.rf-cta-banner {
+    background: linear-gradient(135deg, rgba($primary-accent,0.15) 0%, rgba($gold-highlight,0.08) 100%);
+    border: 1px solid rgba($primary-accent,0.2);
+    border-radius: $radius-xl;
+    margin: $spacing-3xl auto;
+    max-width: $bp-lg;
+
+    &__inner { padding: $spacing-2xl; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: $spacing-xl; }
+    &__title { font-size: $font-size-2xl; font-weight: $font-weight-bold; margin-bottom: $spacing-sm; }
+    &__sub   { color: $text-secondary; max-width: 480px; }
+}
+
+// ──────────────────────────────────────────────
+// LAYOUT: Admin
+// ──────────────────────────────────────────────
+.rf-admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background: $bg-dark;
+}
+
+.rf-sidebar {
+    width: $sidebar-width;
+    background: $bg-surface;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    flex-direction: column;
+    transition: width $transition-base;
+    flex-shrink: 0;
+
+    .rf-admin-layout--collapsed & { width: $sidebar-collapsed; }
+
+    &__header { @include flex-between; padding: $spacing-lg; border-bottom: 1px solid rgba(255,255,255,0.07); min-height: $navbar-height; }
+    &__logo-icon { color: $primary-accent; font-size: 1.25rem; }
+    &__logo-text { font-family: $font-heading; font-weight: $font-weight-bold; font-size: $font-size-lg; color: $text-primary; }
+    &__collapse-btn { background: none; border: 1px solid rgba(255,255,255,0.1); color: $text-muted; border-radius: $radius-sm; width: 28px; height: 28px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; &:hover { border-color: $primary-accent; color: $primary-accent; } }
+
+    &__nav { flex: 1; padding: $spacing-md 0; @include custom-scrollbar; overflow-y: auto; }
+    &__link {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+        padding: $spacing-md;
+        margin: 2px $spacing-sm;
+        border-radius: $radius-md;
+        color: $text-secondary;
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        transition: all $transition-fast;
+        cursor: pointer;
+        background: none;
+        border: none;
+        width: calc(100% - #{$spacing-md});
+        text-align: left;
+
+        &:hover    { background: rgba(255,255,255,0.05); color: $text-primary; }
+        &--active  { background: rgba($primary-accent,0.12); color: $primary-accent; }
+        &--danger  { &:hover { background: rgba($danger,0.08); color: $danger; } }
+    }
+    &__icon { font-size: 1.1rem; flex-shrink: 0; }
+    &__label { white-space: nowrap; overflow: hidden; }
+    &__footer { border-top: 1px solid rgba(255,255,255,0.07); padding: $spacing-md 0; }
+}
+
+.rf-admin-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.rf-admin-topbar {
+    @include flex-between;
+    height: $navbar-height;
     padding: 0 $spacing-xl;
-  }
+    background: $bg-surface;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    flex-shrink: 0;
+
+    &__title h1 { font-family: $font-heading; font-size: $font-size-xl; font-weight: $font-weight-semibold; }
+    &__user { display: flex; align-items: center; gap: $spacing-md; }
+    &__username { font-size: $font-size-sm; color: $text-secondary; }
 }
 
-.rf-gradient-text {
-  @include gradient-text;
+.rf-admin-content { flex: 1; padding: $spacing-xl; @include custom-scrollbar; overflow-y: auto; }
+
+// ─── Admin Stats ─────────────────────────────
+.rf-admin-stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: $spacing-md; margin-bottom: $spacing-xl; }
+.rf-admin-stat-card {
+    @include card($spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    transition: all $transition-base;
+    &:hover { transform: translateY(-2px); box-shadow: $shadow-md; }
+
+    &__icon  { font-size: 1.75rem; }
+    &__value { font-family: $font-heading; font-size: $font-size-2xl; font-weight: $font-weight-bold; line-height: 1; }
+    &__label { font-size: $font-size-xs; color: $text-muted; margin-top: 2px; }
+
+    &--gold    { border-color: rgba($gold-highlight,0.25); background: linear-gradient(135deg, $bg-card, rgba($gold-highlight,0.05)); }
+    &--danger  { border-color: rgba($danger,0.25); }
+    &--warning { border-color: rgba($warning,0.25); }
 }
 
-// Placeholder — component classes will be added
-// in Phase 4 when we build the frontend pages.
+.rf-admin-dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-xl; @include md { grid-template-columns: 1fr; } }
+
+.rf-admin-toolbar { @include flex-between; margin-bottom: $spacing-lg; &__count { color: $text-muted; font-size: $font-size-sm; } }
+
+.rf-top-products { display: flex; flex-direction: column; gap: $spacing-sm; }
+.rf-top-product-row { display: flex; align-items: center; gap: $spacing-md; padding: $spacing-sm 0; border-bottom: 1px solid rgba(255,255,255,0.05); last-child { border: none; } }
+.rf-top-product-row__rank  { color: $text-muted; font-size: $font-size-sm; width: 24px; }
+.rf-top-product-row__info  { flex: 1; }
+.rf-top-product-row__name  { font-size: $font-size-sm; font-weight: $font-weight-medium; }
+.rf-top-product-row__brand { font-size: $font-size-xs; color: $text-muted; }
+.rf-top-product-row__count { font-size: $font-size-xs; color: $gold-highlight; background: rgba($gold-highlight,0.1); padding: 2px $spacing-sm; border-radius: $radius-full; }
+
+// ─── Inventory Adjust Form ───────────────────
+.rf-inventory-adjust-form { display: flex; gap: $spacing-xs; align-items: center; flex-wrap: wrap; }
+
+// ─── Order Status UI ─────────────────────────
+.rf-order-status-pills { display: flex; flex-wrap: wrap; gap: $spacing-sm; margin-bottom: $spacing-lg; }
+.rf-status-pill { padding: $spacing-xs $spacing-md; border-radius: $radius-full; font-size: $font-size-xs; border: 1px solid transparent; }
+.rf-status-pill--pending  { background: rgba($warning,0.1); color: $warning; border-color: rgba($warning,0.2); }
+.rf-status-pill--paid,
+.rf-status-pill--success  { background: rgba($success,0.1); color: $success; border-color: rgba($success,0.2); }
+.rf-status-pill--cancelled,
+.rf-status-pill--danger   { background: rgba($danger,0.1); color: $danger; border-color: rgba($danger,0.2); }
+.rf-status-pill--shipped,
+.rf-status-pill--info     { background: rgba($info,0.1); color: $info; border-color: rgba($info,0.2); }
+.rf-status-pill--default  { background: rgba(255,255,255,0.05); color: $text-muted; }
+
+// ─── Admin Order Detail ──────────────────────
+.rf-admin-order-layout { display: grid; grid-template-columns: 1fr 320px; gap: $spacing-xl; align-items: start; @include lg { grid-template-columns: 1fr; } }
+.rf-admin-order-sidebar { display: flex; flex-direction: column; gap: $spacing-lg; }
+
+.rf-order-totals {
+    margin-top: $spacing-lg;
+    padding-top: $spacing-lg;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    &__row { display: flex; justify-content: space-between; padding: $spacing-xs 0; font-size: $font-size-sm; color: $text-secondary; }
+    &__row--total { font-size: $font-size-lg; font-weight: $font-weight-bold; color: $text-primary; border-top: 1px solid rgba(255,255,255,0.08); padding-top: $spacing-sm; margin-top: 4px; }
+}
+
+.rf-order-status-form { display: flex; flex-direction: column; gap: $spacing-md; }
+
+// ─── Shop Page ───────────────────────────────
+.rf-shop-page {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: $spacing-xl;
+    padding: $spacing-2xl $spacing-xl;
+    max-width: $bp-xl;
+    margin: 0 auto;
+    @include md { grid-template-columns: 1fr; }
+}
+
+.rf-shop-filters {
+    @include card;
+    height: fit-content;
+    position: sticky;
+    top: calc($navbar-height + 16px);
+
+    &__header { @include flex-between; margin-bottom: $spacing-lg; h2 { font-size: $font-size-lg; } }
+    &__clear   { font-size: $font-size-sm; color: $text-muted; background: none; border: none; cursor: pointer; &:hover { color: $primary-accent; } }
+}
+
+.rf-filter-group { margin-bottom: $spacing-lg; }
+.rf-filter-label { display: block; font-size: $font-size-sm; font-weight: $font-weight-semibold; color: $text-muted; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-sm; }
+.rf-filter-option { display: flex; align-items: center; gap: $spacing-sm; padding: 4px 0; font-size: $font-size-sm; cursor: pointer; color: $text-secondary; &:hover { color: $text-primary; } input { accent-color: $primary-accent; } &--sub { padding-left: $spacing-md; font-size: $font-size-xs; } }
+.rf-filter-category-root { display: block; font-size: $font-size-xs; color: $text-muted; text-transform: uppercase; letter-spacing: 0.06em; margin: $spacing-sm 0 4px; }
+.rf-filter-price-row { display: flex; align-items: center; gap: $spacing-sm; }
+
+.rf-shop-grid-area { min-width: 0; }
+.rf-shop-grid-header { margin-bottom: $spacing-lg; }
+.rf-shop-grid-count  { font-size: $font-size-sm; color: $text-muted; }
+
+// ─── Product Detail ───────────────────────────
+.rf-product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: $spacing-2xl; padding-top: $spacing-2xl; padding-bottom: $spacing-2xl; align-items: start; @include md { grid-template-columns: 1fr; } }
+
+.rf-product-gallery {
+    &__main { border-radius: $radius-xl; overflow: hidden; aspect-ratio: 1; background: $bg-card; }
+    &__img   { width: 100%; height: 100%; object-fit: cover; }
+    &__thumbs { display: flex; gap: $spacing-sm; margin-top: $spacing-sm; }
+    &__thumb { border: 2px solid transparent; border-radius: $radius-md; overflow: hidden; width: 72px; height: 72px; cursor: pointer; transition: border-color $transition-fast; img { width: 100%; height: 100%; object-fit: cover; } &--active { border-color: $primary-accent; } }
+}
+
+.rf-product-info {
+    &__brand      { font-size: $font-size-xs; color: $text-muted; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+    &__name       { font-size: $font-size-3xl; font-weight: 800; margin-bottom: $spacing-md; }
+    &__price      { font-size: $font-size-2xl; font-weight: $font-weight-bold; color: $gold-highlight; font-family: $font-heading; margin-bottom: $spacing-lg; }
+    &__price-range { font-size: $font-size-xl; color: $text-secondary; margin-bottom: $spacing-lg; }
+    &__desc       { color: $text-secondary; line-height: 1.7; margin-bottom: $spacing-xl; }
+    &__category   { font-size: $font-size-sm; color: $text-muted; margin-top: $spacing-lg; span { color: $text-secondary; } }
+}
+
+.rf-variant-picker { margin-bottom: $spacing-lg; &__label { font-size: $font-size-sm; font-weight: $font-weight-semibold; color: $text-muted; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: $spacing-sm; display: block; } &__selected { color: $text-primary; font-weight: $font-weight-normal; text-transform: none; letter-spacing: 0; } }
+
+.rf-color-swatches { display: flex; flex-wrap: wrap; gap: $spacing-sm; }
+.rf-color-swatch   { width: 32px; height: 32px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; transition: all $transition-fast; outline-offset: 3px; &:hover { transform: scale(1.1); } &--active { border-color: $text-primary !important; outline: 2px solid $primary-accent; } }
+
+.rf-size-grid { display: flex; flex-wrap: wrap; gap: $spacing-sm; }
+.rf-size-btn  { padding: $spacing-xs $spacing-md; border-radius: $radius-md; border: 1.5px solid rgba(255,255,255,0.15); background: $bg-card; color: $text-secondary; font-size: $font-size-sm; font-weight: $font-weight-medium; cursor: pointer; transition: all $transition-fast; &:hover:not(&--disabled) { border-color: $primary-accent; color: $primary-accent; } &--active { background: $primary-accent; border-color: $primary-accent; color: #fff; } &--disabled { opacity: 0.35; cursor: not-allowed; text-decoration: line-through; } }
+
+.rf-stock-status { font-size: $font-size-sm; margin-bottom: $spacing-lg; font-weight: $font-weight-medium; &--in { color: $success; } &--out { color: $danger; } }
+
+.rf-product-atc { display: flex; gap: $spacing-md; align-items: flex-end; &__qty { display: flex; flex-direction: column; gap: $spacing-xs; label { font-size: $font-size-sm; color: $text-muted; } select { width: 80px; } } &__btn { flex: 1; } }
+
+// ─── Reviews ─────────────────────────────────
+.rf-reviews-section { padding: $spacing-2xl 0; }
+.rf-reviews-list    { display: flex; flex-direction: column; gap: $spacing-lg; }
+.rf-review-card     { @include card; &__header { display: flex; align-items: center; gap: $spacing-md; margin-bottom: $spacing-sm; } &__author { font-size: $font-size-sm; color: $text-muted; } &__text { color: $text-secondary; font-size: $font-size-sm; line-height: 1.7; } }
+
+// ─── Cart Page ───────────────────────────────
+.rf-cart-page { padding: $spacing-2xl 0; }
+.rf-cart-layout { display: grid; grid-template-columns: 1fr 360px; gap: $spacing-xl; align-items: start; @include md { grid-template-columns: 1fr; } }
+.rf-cart-items  { display: flex; flex-direction: column; gap: $spacing-md; }
+.rf-cart-item   { @include card($spacing-md); display: flex; align-items: center; gap: $spacing-md; &__img { width: 80px; height: 80px; object-fit: cover; border-radius: $radius-md; flex-shrink: 0; } &__info { flex: 1; min-width: 0; } &__brand { font-size: $font-size-xs; color: $text-muted; } &__name { font-size: $font-size-sm; font-weight: $font-weight-semibold; @include truncate(1); } &__meta { display: flex; align-items: center; gap: $spacing-sm; margin-top: 4px; } &__qty { display: flex; align-items: center; gap: $spacing-sm; font-size: $font-size-sm; font-weight: $font-weight-medium; } &__price { font-weight: $font-weight-bold; color: $gold-highlight; white-space: nowrap; } &__remove { background: none; border: none; color: $text-muted; cursor: pointer; font-size: 1rem; &:hover { color: $danger; } } }
+.rf-qty-btn { background: $bg-card; border: 1px solid rgba(255,255,255,0.1); color: $text-primary; width: 28px; height: 28px; border-radius: $radius-sm; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all $transition-fast; &:hover { border-color: $primary-accent; color: $primary-accent; } }
+.rf-cart-summary { @include card($spacing-xl); position: sticky; top: calc($navbar-height + 16px); &__title { font-size: $font-size-xl; font-weight: $font-weight-bold; margin-bottom: $spacing-lg; } &__row { display: flex; justify-content: space-between; padding: $spacing-xs 0; font-size: $font-size-sm; color: $text-secondary; } &__total { display: flex; justify-content: space-between; border-top: 1px solid rgba(255,255,255,0.08); padding-top: $spacing-md; margin-top: $spacing-sm; font-weight: $font-weight-bold; font-size: $font-size-lg; } &__continue { display: block; text-align: center; margin-top: $spacing-md; font-size: $font-size-sm; color: $text-muted; &:hover { color: $primary-accent; } } }
+
+// ─── Customer Dashboard ───────────────────────
+.rf-customer-dashboard { padding: $spacing-2xl 0; }
+.rf-dashboard-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: $spacing-md; margin-bottom: $spacing-xl; }
+.rf-dashboard-link-card { @include card($spacing-lg); @include flex-col; align-items: center; justify-content: center; gap: $spacing-sm; text-align: center; color: $text-secondary; transition: all $transition-base; &:hover { border-color: rgba($primary-accent,0.3); background: $bg-card-hover; transform: translateY(-2px); color: $primary-accent; } &__icon { font-size: 2rem; } }
+.rf-dashboard-section { margin-top: $spacing-xl; }
+.rf-dashboard-section-title { font-size: $font-size-xl; font-weight: $font-weight-bold; margin-bottom: $spacing-lg; }
+
+// ─── Wishlist Page ────────────────────────────
+.rf-wishlist-page { padding: $spacing-2xl 0; }
